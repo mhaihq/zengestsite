@@ -27,6 +27,7 @@ import { NoteClinicheAI } from "./pages/products/NoteClinicheAI";
 import { AssistenteAI } from "./pages/products/AssistenteAI";
 import { CartellaClinica } from "./pages/products/CartellaClinica";
 import { Fatturazione } from "./pages/products/Fatturazione";
+import { Invito } from "./pages/Invito";
 
 export default function App() {
   return (
@@ -74,6 +75,7 @@ export default function App() {
             <Route path="/assistente-ai" element={<AssistenteAI />} />
             <Route path="/cartella-clinica" element={<CartellaClinica />} />
             <Route path="/fatturazione" element={<Fatturazione />} />
+            <Route path="/invito/:code" element={<Invito />} />
           </Routes>
         </main>
       </div>
