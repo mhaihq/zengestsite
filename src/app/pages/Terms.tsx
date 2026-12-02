@@ -124,7 +124,7 @@ export function Terms() {
             <ul className="list-disc pl-6 space-y-2">
               <li>La piattaforma ZenGest, inclusi tutti i modelli AI, i protocolli clinici, le interfacce, le API e la documentazione, e di proprieta esclusiva di Unozen Srl</li>
               <li>I dati clinici, le note generate e le cartelle dei pazienti inseriti dal Cliente appartengono al Cliente e ai suoi pazienti, nel rispetto del DPA</li>
-              <li>Unozen Srl si riserva il diritto di utilizzare dati anonimizzati e aggregati non identificabili per migliorare le prestazioni della piattaforma, nel rispetto della normativa applicabile</li>
+              <li>Unozen Srl puo utilizzare dati tecnici aggregati sull'uso della piattaforma (per esempio tempi di elaborazione ed errori), che non includono il contenuto clinico, per migliorarne il funzionamento; il contenuto clinico e trattato solo per le finalita indicate nel DPA</li>
               <li>E vietato reverse-engineering, rivendita, sub-licenza o replica della piattaforma ZenGest senza previo consenso scritto di Unozen Srl</li>
             </ul>
           </Section>
@@ -246,8 +246,7 @@ export function Terms() {
                 <tbody className="text-[#718096]">
                   <DefRow term="Dati a riposo" meaning="AES-256 (chiavi gestite tramite KMS; server localizzati in UE)" />
                   <DefRow term="Dati in transito" meaning="TLS 1.2 / TLS 1.3 (obbligatorio; protocolli piu vecchi disabilitati)" />
-                  <DefRow term="Registrazioni audio" meaning="Cifrate in transito e a riposo; eliminate dopo l'elaborazione salvo archiviazione esplicita" />
-                  <DefRow term="Cifratura database" meaning="Cifratura a livello di colonna per i campi contenenti dati sanitari" />
+                  <DefRow term="Registrazioni audio" meaning="Cifrate in transito e a riposo; conservate su AWS a Francoforte" />
                   <DefRow term="Backup" meaning="AES-256 su tutti i backup; replica geografica in UE" />
                 </tbody>
               </table>
@@ -330,7 +329,7 @@ export function Terms() {
             <ul className="list-disc pl-6 space-y-2">
               <li>Prevenzione del prompt injection: tutti gli input sono sanificati e validati prima di raggiungere i modelli AI</li>
               <li>Filtraggio degli output: le risposte AI sono sottoposte a classificatori di sicurezza prima della consegna</li>
-              <li>Pseudonimizzazione automatica: i dati identificativi del paziente vengono pseudonimizzati prima di qualsiasi elaborazione AI</li>
+              <li>Pseudonimizzazione automatica: nella trascrizione i dati identificativi del paziente vengono pseudonimizzati prima della generazione delle note</li>
               <li>Isolamento dei dati tra account: l'inferenza del modello AI e stateless; non vi e contaminazione di dati tra account diversi</li>
               <li>Nessun dato clinico trasmesso a provider di modelli terzi per l'addestramento</li>
               <li>Log di audit AI: tutte le richieste di inferenza e i relativi output sono registrati con piena tracciabilita</li>

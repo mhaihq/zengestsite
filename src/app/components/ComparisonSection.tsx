@@ -20,8 +20,8 @@ const cons = [
 
 const pros = [
   {
-    title: "Conforme al GDPR by design",
-    description: "Dati in UE, pseudonimizzazione automatica, DPA incluso. Nessun rischio legale.",
+    title: "Pensato per il GDPR",
+    description: "Cartella in UE, pseudonimizzazione automatica, DPA incluso e fornitori dichiarati.",
   },
   {
     title: "Conosce ogni paziente",

@@ -11,7 +11,7 @@ const data = {
     "ZenGest nasce per la documentazione clinica, e oggi fa anche le fatture.",
     "ZenGest registra le sedute, le trascrive, genera le note cliniche. Analizza i pattern nel tempo. Ricorda il contesto. Ti dice dove eri rimasto con ogni paziente senza che tu debba rileggere nulla.",
   ],
-  whatZengest: "ZenGest registra la seduta con il consenso del paziente, riconosce automaticamente chi parla, trascrive con terminologia clinica italiana specializzata (DSM-5, approcci terapeutici, acronimi professionali), anonimizza i dati sensibili prima di qualsiasi elaborazione AI, ed elimina l'audio originale subito dopo. Quello che resta è una nota clinica generata in 60 secondi, nel formato che preferisci.",
+  whatZengest: "ZenGest registra la seduta con il consenso del paziente, riconosce automaticamente chi parla, trascrive con terminologia clinica italiana specializzata (DSM-5, approcci terapeutici, acronimi professionali), pseudonimizza nomi, luoghi e altri identificativi prima che l'AI scriva la nota. Il risultato è una nota clinica generata in 60 secondi, nel formato che preferisci.",
   whatCompetitor: "Gesto è pensato per gli psicologi con partita IVA che vogliono smettere di gestire manualmente la fatturazione sanitaria. Fatture illimitate incluse nel piano, invio automatico al Sistema Tessera Sanitaria, consenso informato che il paziente può firmare digitalmente, auto-compilazione delle fatture ricorrenti sulla base dello storico. 4,99€ al mese con primo mese di prova.",
   features: [
     { label: "Note cliniche generate dall'AI", zengest: "✓", competitor: "—" },
@@ -25,7 +25,7 @@ const data = {
     { label: "Consenso informato digitale", zengest: "✓", competitor: "✓" },
     { label: "Scheda paziente", zengest: "✓", competitor: "✓" },
     { label: "Cartella archiviata in Europa, GDPR", zengest: "✓", competitor: "✓" },
-    { label: "Anonimizzazione dati pre-AI", zengest: "✓", competitor: "—" },
+    { label: "Pseudonimizzazione prima della nota AI", zengest: "✓", competitor: "—" },
   ],
   pricingZengest: "AI Clinica da 19€/mese + IVA (Start, 20 sedute), Pro 39€/mese (50 sedute), Plus 79€/mese (150 sedute). Fatturazione con Sistema TS da 36€/anno. Prova gratuita di 30 giorni, nessuna carta di credito.",
   pricingCompetitor: "4,99€/mese con primo mese gratuito. Fatture illimitate incluse.",

@@ -14,7 +14,7 @@ const data = {
     "ZenGest risolve un problema diverso: le ore che passi a scrivere note, riassunti, piani terapeutici dopo ogni seduta. Quella documentazione che finisce sempre per seconda, fatta di fretta, ricostruita a memoria alle undici di sera.",
   ],
 
-  whatZengest: "ZenGest registra la seduta (con il consenso del paziente), la trascrive con riconoscimento automatico dei parlanti e terminologia clinica italiana, anonimizza immediatamente i dati sensibili, e genera una nota clinica nel formato che preferisci entro 60 secondi. Nel tempo, riconosce pattern tra le sedute, traccia i progressi e ricorda il contesto di ogni paziente — così all'inizio della prossima sessione sai esattamente dove eravate rimasti.",
+  whatZengest: "ZenGest registra la seduta (con il consenso del paziente), la trascrive con riconoscimento automatico dei parlanti e terminologia clinica italiana, pseudonimizza nomi, luoghi e altri identificativi, e genera una nota clinica nel formato che preferisci entro 60 secondi. Nel tempo, riconosce pattern tra le sedute, traccia i progressi e ricorda il contesto di ogni paziente — così all'inizio della prossima sessione sai esattamente dove eravate rimasti.",
 
   whatCompetitor: "PsicoGest è nato con un obiettivo preciso: rendere accessibile la fatturazione per gli psicologi. I piani partono da 25€ all'anno, il Sistema Tessera Sanitaria è incluso, la fattura elettronica anche. Per chi è iscritto all'OPL, all'OPC o all'ordine sardo, è addirittura gratuito. È uno strumento verticale e focalizzato.",
 
@@ -24,8 +24,7 @@ const data = {
     { label: "Memoria contesto sedute precedenti", zengest: "✓", competitor: "—" },
     { label: "Riconoscimento terminologia DSM-5 / CBT / DBT", zengest: "✓", competitor: "—" },
     { label: "Analisi pattern clinici nel tempo", zengest: "✓", competitor: "—" },
-    { label: "Anonimizzazione dati prima dell'elaborazione AI", zengest: "✓", competitor: "—" },
-    { label: "Audio eliminato automaticamente dopo la trascrizione", zengest: "✓", competitor: "—" },
+    { label: "Pseudonimizzazione prima della nota AI", zengest: "✓", competitor: "—" },
     { label: "Cartella archiviata in Europa (GDPR)", zengest: "✓", competitor: "✓" },
     { label: "Conforme codice deontologico CNOP", zengest: "✓", competitor: "✓" },
     { label: "Scheda paziente", zengest: "✓", competitor: "✓" },
@@ -58,7 +57,7 @@ const data = {
     },
     {
       q: "Le registrazioni delle sedute sono sicure?",
-      a: "Sì. L'audio viene eliminato dai nostri server dopo la trascrizione: non viene conservato. Prima della generazione della nota, nomi, luoghi e dati identificativi vengono pseudonimizzati automaticamente. Database, file e backup sono su server a Francoforte; i fornitori di trascrizione e AI sono elencati nel DPA.",
+      a: "Sì. L'audio è cifrato in transito e a riposo e resta su server a Francoforte. Prima della generazione della nota, nomi, luoghi e dati identificativi vengono pseudonimizzati automaticamente. Database, file e backup sono su server a Francoforte; i fornitori di trascrizione e AI sono elencati nel DPA.",
     },
     {
       q: "Ho bisogno del consenso del paziente per registrare?",

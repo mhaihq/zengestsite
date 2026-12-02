@@ -34,7 +34,7 @@ export function CartellaClinica() {
         title: "Una cartella in Europa",
         body: (
           <>
-            <p>Database, documenti, note, trascrizioni e backup sono su server a Francoforte, in Germania. Non c'è condivisione di dati tra account.</p>
+            <p>Database, documenti, note, trascrizioni e backup sono archiviati su server a Francoforte, in Germania. Per trascrivere, scrivere le bozze e leggere i documenti, alcuni passaggi avvengono oggi presso fornitori negli Stati Uniti. Non c'è condivisione di dati tra account.</p>
             <p>Il DPA per il trattamento dei dati è incluso in tutti i piani. Dettagli su fornitori e trasferimenti in <Link to="/sicurezza" className="text-[#0D9488] font-medium hover:underline">Sicurezza</Link>.</p>
           </>
         ),

@@ -51,7 +51,7 @@ const SCRIPTS: Script[] = [
     tag: "Beneficio per il paziente",
     tagColor: "bg-[#D6E4F0] text-[#00122F]",
     description: "Per chi vuole mettere al centro il beneficio concreto per il paziente.",
-    text: "Voglio dirti come gestisco la documentazione delle nostre sedute. Uso uno strumento — si chiama ZenGest — che registra la conversazione e genera una bozza delle mie note cliniche. Il vantaggio per te è concreto: posso concentrarmi completamente su di te, senza scrivere mentre parliamo. Io poi leggo ogni riga della bozza, la correggo, e solo dopo la salvo nel tuo fascicolo. L'audio viene eliminato una volta generate le note. Hai domande? Vuoi che ti spieghi qualcosa meglio prima di decidere?",
+    text: "Voglio dirti come gestisco la documentazione delle nostre sedute. Uso uno strumento — si chiama ZenGest — che registra la conversazione e genera una bozza delle mie note cliniche. Il vantaggio per te è concreto: posso concentrarmi completamente su di te, senza scrivere mentre parliamo. Io poi leggo ogni riga della bozza, la correggo, e solo dopo la salvo nel tuo fascicolo. Nel modulo che ti lascio trovi chi tratta i dati e dove. Hai domande? Vuoi che ti spieghi qualcosa meglio prima di decidere?",
   },
   {
     id: 2,
@@ -59,7 +59,7 @@ const SCRIPTS: Script[] = [
     tag: "Alta sensibilità",
     tagColor: "bg-violet-100 text-violet-700",
     description: "Per pazienti più riservati, o in contesti ad alta sensibilità (trauma, dipendenze, sessualità).",
-    text: "Prima di iniziare, voglio essere trasparente su come lavoro. Ho uno strumento digitale che mi aiuta a scrivere le note dopo la seduta — non durante. Registra la nostra conversazione, poi elabora il testo e l'audio viene cancellato. Le note le scrivo io: lo strumento mi dà solo una bozza che poi modifico. I tuoi dati non vengono usati per addestrare algoritmi, non li vede nessun altro. Puoi dire no — e non cambia nulla nel nostro lavoro insieme.",
+    text: "Prima di iniziare, voglio essere trasparente su come lavoro. Ho uno strumento digitale che mi aiuta a scrivere le note dopo la seduta — non durante. Registra la nostra conversazione e ne ricava una trascrizione, in cui nomi e luoghi vengono sostituiti prima che l'AI prepari la bozza. Le note le scrivo io: lo strumento mi dà solo una bozza che poi modifico. I tuoi dati non vengono usati per addestrare algoritmi e restano cifrati nel mio archivio. Per l'elaborazione passano da alcuni fornitori, anche negli Stati Uniti, con garanzie contrattuali: nel modulo trovi quali. Puoi dire no — e non cambia nulla nel nostro lavoro insieme.",
   },
   {
     id: 3,
@@ -75,7 +75,7 @@ const SCRIPTS: Script[] = [
     tag: "Tech-friendly",
     tagColor: "bg-emerald-100 text-emerald-700",
     description: "Veloce, diretto, non burocratico. Per pazienti già a proprio agio con la tecnologia.",
-    text: "Una cosa veloce: uso uno strumento AI per le note cliniche — registra la seduta, genera una bozza, io la rivedo. L'audio viene eliminato dopo. Se preferisci che non lo usi, nessun problema. Ok per te?",
+    text: "Una cosa veloce: uso uno strumento AI per le note cliniche — registra la seduta, genera una bozza, io la rivedo. Nel modulo trovi dove vanno i dati. Se preferisci che non lo usi, nessun problema. Ok per te?",
   },
   {
     id: 5,
@@ -88,8 +88,9 @@ const SCRIPTS: Script[] = [
 ];
 
 const FAQS: FAQ[] = [
-  { q: "Chi vede la registrazione?", a: "Solo io. I dati sono cifrati e accessibili esclusivamente a me. ZenGest tratta i dati per mio conto, ma non ha accesso ai contenuti delle sessioni." },
-  { q: "L'audio viene conservato per sempre?", a: "No. Viene eliminato dopo la trascrizione. Restano solo la trascrizione e le note, nella mia cartella clinica, come succede con gli appunti che scrivo a mano." },
+  { q: "Chi vede la registrazione?", a: "Io, dal mio account. I dati sono cifrati e conservati su server in Europa. ZenGest li tratta per mio conto, con un contratto: per trascrivere e preparare la bozza si appoggia ad alcuni fornitori, e il suo personale tecnico può accedere ai sistemi solo per la manutenzione." },
+  { q: "I miei dati escono dall'Europa?", a: "In parte, oggi sì. L'archivio è in Europa, a Francoforte. La trascrizione e la bozza passano da fornitori negli Stati Uniti, con le garanzie previste dal GDPR, e il modello che scrive la bozza riceve il testo con nomi e luoghi sostituiti. ZenGest sta portando anche questi passaggi in Europa." },
+  { q: "L'audio viene conservato per sempre?", a: "No. Resta cifrato nel mio archivio, insieme alla trascrizione e alle note, per il tempo in cui conservo la documentazione del percorso. Se vuoi che venga cancellato prima, dimmelo: me ne occupo io." },
   { q: "L'AI capisce quello che dico? E se sbaglia?", a: "Lo strumento trascrive e organizza — non interpreta clinicamente. Se genera qualcosa di impreciso, lo correggo io prima che diventi nota ufficiale. Non copio mai alla cieca." },
   { q: "I miei dati vengono usati per addestrare l'AI?", a: "No. ZenGest non usa le sessioni per addestrare modelli. I tuoi dati sono tuoi." },
   { q: "Posso chiedere di cancellare tutto?", a: "Sì. Hai il diritto alla cancellazione dei dati in qualsiasi momento. Gestisco io la richiesta." },
@@ -102,6 +103,7 @@ const SENSITIVE_PATIENTS = [
   { label: "Disturbi paranoidi o deliranti", desc: "Valuta caso per caso se introdurre la tecnologia." },
   { label: "Minorenni", desc: "Il consenso va ottenuto sia dal minore (se in grado) che dai genitori/tutori." },
   { label: "Percorsi legali o forensi", desc: "Verifica le implicazioni specifiche prima di procedere." },
+  { label: "Coppia, famiglia o gruppo", desc: "Serve il consenso di ogni persona presente, non solo di chi ha chiesto il percorso." },
   { label: "Persone-pleaser", desc: "Assicurati che il \"sì\" sia davvero libero, non compiacenza." },
 ];
 
@@ -110,7 +112,7 @@ const ROLEPLAY_DATA: RolePlayScript[] = [
     scriptId: 1,
     patientResponses: [
       { id: "1-ok", label: "Va bene, non ho problemi.", tone: "positive", coaching: { doSay: "Ottimo. Se dovesse cambiarti idea in qualsiasi momento, dimmelo — posso spegnerlo subito.", doNot: "Non aggiungere ulteriori spiegazioni. Il sì è arrivato: lascia che respiri.", note: "Accettazione immediata. Documentala e vai avanti." } },
-      { id: "1-who-sees", label: "Chi vede la registrazione?", tone: "curious", coaching: { doSay: "Solo io, dal mio account. I dati sono cifrati, la registrazione viene trascritta automaticamente e poi l'audio viene cancellato.", doNot: "Non dire «non preoccuparti» — minimizza la legittimità della domanda." } },
+      { id: "1-who-sees", label: "Chi vede la registrazione?", tone: "curious", coaching: { doSay: "Io, dal mio account. I dati sono cifrati e restano su server in Europa. Per la trascrizione e la bozza passano da alcuni fornitori: li trovi nel modulo.", doNot: "Non dire «non preoccuparti» — minimizza la legittimità della domanda." } },
       { id: "1-prefer-no", label: "Preferisco di no.", tone: "resistant", coaching: { doSay: "Assolutamente. Nessun problema — continueremo come sempre.", doNot: "Non chiedere perché, non insistere, non mostrarti deluso. Il no è completo.", note: "Torna al lavoro. Documenta nel fascicolo che hai informato e che il paziente ha declinato." } },
       { id: "1-change-mind", label: "Posso cambiare idea dopo?", tone: "curious", coaching: { doSay: "Sempre. Puoi dirmi di smettere anche durante una seduta — basta dirmelo.", doNot: "Non dire «speriamo di no» o qualcosa che implichi che il tuo lavoro dipenda dal suo sì." } },
     ],
@@ -137,7 +139,7 @@ const ROLEPLAY_DATA: RolePlayScript[] = [
     scriptId: 4,
     patientResponses: [
       { id: "4-ok", label: "Ok, nessun problema.", tone: "positive", coaching: { doSay: "Perfetto.", doNot: "Non aggiungere nulla. Lo script breve è apprezzato proprio perché è breve." } },
-      { id: "4-how", label: "Come funziona esattamente?", tone: "curious", coaching: { doSay: "Registra la seduta, genera una bozza delle mie note, poi io la rivedo e l'audio viene cancellato. Tutto qui.", doNot: "Non entrare in dettagli tecnici non richiesti — mantieni lo stesso tono diretto dello script." } },
+      { id: "4-how", label: "Come funziona esattamente?", tone: "curious", coaching: { doSay: "Registra la seduta, ne fa una trascrizione e una bozza delle mie note, poi io la rivedo. Tutto qui.", doNot: "Non entrare in dettagli tecnici non richiesti — mantieni lo stesso tono diretto dello script." } },
       { id: "4-prefer-no", label: "Preferisco di no.", tone: "resistant", coaching: { doSay: "Nessun problema.", doNot: "Non spiegare ulteriormente. Hai già dato tutto il necessario — il no è semplice quanto il sì." } },
     ],
   },
@@ -157,8 +159,8 @@ const CHECKLIST_ITEMS: ChecklistItem[] = [
   { id: "pre-2", label: "Ho valutato il contesto di sensibilità del paziente", phase: "pre" },
   { id: "pre-3", label: "Ho verificato che ZenGest sia pronto e funzionante", phase: "pre" },
   { id: "pre-4", label: "So rispondere alle domande più frequenti sui dati", phase: "pre" },
-  { id: "dur-1", label: "Ho presentato cosa fa ZenGest (registra, genera bozza, elimina audio)", phase: "durante" },
-  { id: "dur-2", label: "Ho spiegato che l'audio viene eliminato dopo la generazione delle note", phase: "durante" },
+  { id: "dur-1", label: "Ho presentato cosa fa ZenGest (registra, trascrive, genera una bozza)", phase: "durante" },
+  { id: "dur-2", label: "Ho spiegato chi tratta i dati, che alcuni passaggi avvengono negli Stati Uniti e per quanto restano", phase: "durante" },
   { id: "dur-3", label: "Ho lasciato spazio reale per domande — non solo teorico", phase: "durante" },
   { id: "dur-4", label: "Ho chiarito il diritto di revoca in qualsiasi momento", phase: "durante" },
   { id: "dur-5", label: "Ho rispettato la decisione del paziente senza insistere", phase: "durante" },
@@ -764,10 +766,10 @@ export function GuidaConsenso() {
                     <div className="w-8 h-8 rounded-full bg-[#3B6FD4] flex items-center justify-center"><ShieldCheck className="w-4 h-4 text-white" /></div>
                     <h3 className={`font-bold text-[#00122F] ${SANS}`}>Cosa fa ZenGest</h3>
                   </div>
-                  <p className={`text-slate-600 leading-relaxed text-sm ${SANS}`}><strong className="text-[#00122F]">Registra la seduta, genera una bozza di note, e poi — se vuoi — elimina l'audio.</strong> Il paziente deve sapere queste tre cose, in quest'ordine.</p>
+                  <p className={`text-slate-600 leading-relaxed text-sm ${SANS}`}><strong className="text-[#00122F]">Registra la seduta, la trascrive e ne ricava una bozza di note.</strong> Il paziente deve sapere anche dove vanno i dati: chi li tratta, se escono dall'Europa e per quanto restano.</p>
                 </div>
                 <ul className={`space-y-2.5 text-sm text-slate-600 ${SANS}`}>
-                  {["Registra la conversazione", "Genera una bozza di note cliniche", "L'audio viene eliminato dopo"].map(i => (
+                  {["Registra e trascrive la conversazione", "Genera una bozza di note cliniche", "Passa da fornitori anche negli Stati Uniti"].map(i => (
                     <li key={i} className="flex items-center gap-2.5"><div className="w-1.5 h-1.5 rounded-full bg-[#3B6FD4] shrink-0" />{i}</li>
                   ))}
                 </ul>
@@ -782,7 +784,7 @@ export function GuidaConsenso() {
                   </div>
                 </div>
                 <ul className={`space-y-2.5 text-sm text-slate-600 ${SANS}`}>
-                  {["Non prende decisioni cliniche", "Non vende i dati né li usa per pubblicità", "Non usa le sessioni per addestrare modelli AI", "Non accede alle note senza il tuo consenso"].map(i => (
+                  {["Non prende decisioni cliniche", "Non vende i dati né li usa per pubblicità", "Non usa le sessioni per addestrare modelli AI", "Non usa i dati per finalità proprie"].map(i => (
                     <li key={i} className="flex items-center gap-2.5"><div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />{i}</li>
                   ))}
                 </ul>

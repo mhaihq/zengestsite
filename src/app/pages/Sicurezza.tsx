@@ -20,7 +20,7 @@ const FEARS = [
   {
     icon: Lock,
     fear: "Chi può vedere i dati dei miei pazienti?",
-    answer: "Solo tu, in qualità di Titolare del Trattamento. ZenGest agisce esclusivamente come Responsabile del Trattamento ai sensi dell'Art. 28 GDPR: elabora i dati solo su tua istruzione, per le sole finalità del Servizio, e non ha accesso ai contenuti clinici al di fuori di questo perimetro. Gli accessi alla piattaforma sono registrati nei log di sistema.",
+    answer: "Nell'app, solo tu dal tuo account, in qualità di Titolare del Trattamento. ZenGest agisce come Responsabile del Trattamento ai sensi dell'Art. 28 GDPR: elabora i dati solo su tua istruzione e per le sole finalità del Servizio. Per trascrivere e scrivere le bozze i dati passano dai fornitori elencati più sotto. Il personale tecnico di ZenGest e di HANA Health, anche da fuori UE, può accedere all'infrastruttura solo per gestione e manutenzione, con obbligo di riservatezza. Gli accessi alla piattaforma sono registrati nei log di sistema.",
   },
   {
     icon: EyeOff,
@@ -35,12 +35,17 @@ const FEARS = [
   {
     icon: UserCheck,
     fear: "Devo informare i miei pazienti che uso ZenGest?",
-    answer: "Sì. Come Titolare del Trattamento, hai l'obbligo di aggiornare la tua informativa privacy per includere l'uso di strumenti AI e di ottenere il consenso informato esplicito dei pazienti ai sensi dell'Art. 9.2.a GDPR. ZenGest fornisce un template di informativa e un modello di consenso che puoi adattare alla tua pratica. La firma del DPA al momento della registrazione formalizza il perimetro del trattamento.",
+    answer: "Sì. La L. 132/2025 (Art. 13) e il Codice Deontologico (Art. 24) chiedono di informare il paziente sull'uso dell'AI con un linguaggio chiaro. Come Titolare del Trattamento aggiorni la tua informativa privacy e ottieni il consenso informato esplicito ai sensi dell'Art. 9.2.a GDPR. Secondo le linee di indirizzo CNOP l'informativa indica quali dati usa l'AI e per cosa, il fornitore e il suo ruolo, i trasferimenti fuori dallo Spazio Economico Europeo con le relative garanzie, i tempi di conservazione e i diritti del paziente. Nelle sedute di coppia, famiglia o gruppo serve il consenso di ogni persona presente. Nell'app trovi un modulo di consenso già compilato e il testo da aggiungere all'informativa sui trasferimenti fuori UE. La firma del DPA al momento della registrazione formalizza il perimetro del trattamento.",
   },
   {
     icon: Shield,
     fear: "Come funziona la sicurezza tecnica dei dati?",
-    answer: "I dati sono cifrati in transito (TLS 1.3) e a riposo (AES-256). L'accesso è protetto da autenticazione sicura. Puoi eliminare la registrazione audio originale subito dopo la trascrizione — il file grezzo non viene conservato oltre il necessario. Ogni account è isolato: non esistono modalità di accesso condiviso non autorizzato.",
+    answer: "I dati sono cifrati in transito (TLS 1.3) e a riposo (AES-256). L'accesso è protetto da autenticazione sicura. La registrazione audio resta salvata, cifrata, su AWS a Francoforte insieme alla seduta: oggi non viene cancellata automaticamente dopo la trascrizione. Ogni account è isolato: non esistono modalità di accesso condiviso non autorizzato.",
+  },
+  {
+    icon: AlertTriangle,
+    fear: "Quali sono i limiti dell'AI?",
+    answer: "Il modello può sbagliare: può fraintendere un termine o un nome, attribuire una frase alla persona sbagliata, riassumere in modo impreciso o aggiungere un dettaglio che in seduta non è emerso. Tende anche ad assecondare l'impostazione di chi gli fa la domanda. Per questo ogni nota è una bozza: rileggila confrontandola con quello che ricordi della seduta, e usa l'Assistente per esplorare ipotesi, cercando anche quelle che contraddicono la tua.",
   },
   {
     icon: FileCheck,
@@ -52,7 +57,7 @@ const FEARS = [
 const ACT_ITEMS = [
   {
     label: "EU AI Act — Reg. 2024/1689",
-    body: "Il Regolamento UE sull'Intelligenza Artificiale prevede obblighi specifici per i sistemi AI ad alto rischio, anche in ambito sanitario. ZenGest è uno strumento di supporto alla documentazione, senza finalità diagnostiche o terapeutiche: produce solo bozze che il professionista rivede e valida. È progettato secondo i principi del Regolamento: supervisione umana, trasparenza verso il professionista, tracciabilità e sicurezza informatica.",
+    body: "Il Regolamento UE sull'Intelligenza Artificiale prevede obblighi specifici per i sistemi AI ad alto rischio, anche in ambito sanitario. ZenGest è uno strumento di supporto alla documentazione, senza finalità diagnostiche o terapeutiche: produce solo bozze che il professionista rivede e valida, e non analizza la voce per riconoscere le emozioni. È progettato secondo i principi del Regolamento: supervisione umana, trasparenza verso il professionista, tracciabilità e sicurezza informatica.",
     badge: "Supervisione umana",
   },
   {
@@ -62,22 +67,64 @@ const ACT_ITEMS = [
   },
   {
     label: "Legge 132/2025 — AI in Italia",
-    body: "La prima legge italiana sull'intelligenza artificiale (L. 132/2025, in vigore dal 10 ottobre 2025) stabilisce che i sistemi AI in ambito sanitario devono garantire il controllo umano sulle decisioni cliniche. Il professionista mantiene sempre l'autorità decisionale. ZenGest è allineato a questo requisito: ogni output è una bozza che richiede validazione del professionista.",
+    body: "La prima legge italiana sull'intelligenza artificiale (L. 132/2025, in vigore dal 10 ottobre 2025) stabilisce all'Art. 13 che nelle professioni intellettuali l'AI può servire solo per attività strumentali e di supporto, con prevalenza del lavoro del professionista, che ne informa il cliente con un linguaggio chiaro, semplice ed esaustivo. ZenGest è costruito così: ogni output è una bozza che il professionista rivede e valida.",
     badge: "In vigore ottobre 2025",
   },
   {
     label: "Codice Deontologico Psicologi",
-    body: "Il Codice Deontologico degli Psicologi Italiani stabilisce che la responsabilità clinica, deontologica e legale risiede interamente nel professionista. ZenGest non produce diagnosi né valutazioni autonome: supporta la documentazione, ma ogni giudizio clinico resta nelle mani dello psicologo. L'uso di AI deve essere comunicato al paziente (Art. 3 Codice Deontologico).",
+    body: "Il Codice Deontologico degli Psicologi Italiani affida al professionista la responsabilità degli strumenti che usa e delle valutazioni che ne trae (Art. 6), il segreto professionale (Art. 11) e il dovere di informare il paziente su prestazioni, modalità e limiti della riservatezza (Art. 24). ZenGest non produce diagnosi né valutazioni autonome: supporta la documentazione, ma ogni giudizio clinico resta nelle mani dello psicologo.",
     badge: "Responsabilità al professionista",
+  },
+  {
+    label: "Linee di indirizzo CNOP sull'IA",
+    body: "Il Consiglio Nazionale dell'Ordine degli Psicologi chiede di usare l'AI come supporto e mai in sostituzione, di minimizzare e pseudonimizzare i dati, di verificare chi li tratta e dove, di informarne il paziente e di tenere traccia degli strumenti usati. In questa pagina e nel DPA trovi le informazioni per la checklist dell'Allegato D: fornitori, sede dei dati, trasferimenti fuori UE, addestramento, sicurezza e limiti dell'AI.",
+    badge: "Novembre 2026",
   },
 ];
 
 const FLOW = [
   { step: "1", label: "Registrazione seduta", desc: "L'audio viene trasmesso cifrato (TLS) e salvato cifrato su AWS a Francoforte." },
-  { step: "2", label: "Trascrizione e pseudonimizzazione", desc: "L'audio viene trascritto da AssemblyAI (USA), che sostituisce nomi, luoghi e altri identificativi con etichette neutre. Dopo la trascrizione l'audio viene eliminato dai nostri server." },
+  { step: "2", label: "Trascrizione e pseudonimizzazione", desc: "L'audio viene trascritto da AssemblyAI (USA), che sostituisce nomi, luoghi e altri identificativi con etichette neutre. L'audio resta salvato, cifrato, su AWS a Francoforte." },
   { step: "3", label: "Elaborazione AI", desc: "Il modello AI (OpenAI, con Anthropic come alternativa) riceve solo la trascrizione pseudonimizzata e genera una bozza di nota clinica." },
   { step: "4", label: "Revisione del professionista", desc: "Tu rivedi, correggi e validi ogni contenuto. Nessuna nota viene finalizzata senza il tuo intervento (human-in-the-loop)." },
-  { step: "5", label: "Archiviazione cifrata", desc: "Il documento validato viene salvato cifrato (AES-256) nella cartella del paziente. Solo tu hai accesso." },
+  { step: "5", label: "Archiviazione cifrata", desc: "Il documento validato viene salvato cifrato (AES-256) nella cartella del paziente, accessibile dal tuo account." },
+];
+
+// Answers to the provider-side checks in CNOP's AI guidelines, Allegato D (v1.0, Nov 2026).
+// Keep in sync with the DPA and with what the code does.
+const CNOP_CHECKLIST = [
+  {
+    q: "Il sistema supporta il professionista o lo sostituisce?",
+    a: "Lo supporta. È pensato per psicologi e psicoterapeuti: trascrive, scrive bozze di note e risponde a domande sul caso. Non fa diagnosi, non parla con il paziente e non invia comunicazioni né modifica la cartella da solo.",
+  },
+  {
+    q: "Quali dati del paziente servono?",
+    a: "L'audio della seduta, per la trascrizione. Il modello che scrive la nota riceve la trascrizione pseudonimizzata. I documenti che carichi vengono letti dal modello AI nella versione originale e poi pseudonimizzati: carica solo quelli che servono.",
+  },
+  {
+    q: "I dati vengono usati per addestrare l'AI?",
+    a: "No. L'esclusione vale per ZenGest e per i fornitori ed è scritta nel DPA (Art. 12).",
+  },
+  {
+    q: "Chi è il fornitore e dove vengono elaborati i dati?",
+    a: "Unozen S.r.l. (Torino), Responsabile del trattamento ai sensi dell'Art. 28 GDPR. L'archivio è su AWS a Francoforte. Trascrizione, bozze delle note e lettura dei documenti passano oggi da fornitori negli Stati Uniti, con Clausole Contrattuali Standard e/o EU-US Data Privacy Framework. L'elenco completo è nel DPA (Art. 7 e 8).",
+  },
+  {
+    q: "Per quanto tempo restano i dati?",
+    a: "Audio, trascrizioni, note e documenti restano nel tuo archivio per la durata del contratto. Al termine, o su tua richiesta, li restituiamo o li cancelliamo entro 30 giorni (DPA Art. 11).",
+  },
+  {
+    q: "Quali misure di sicurezza adotta?",
+    a: "Cifratura in transito (TLS) e a riposo (AES-256), controllo degli accessi e log degli accessi. In caso di violazione dei dati ti avvisiamo entro 48 ore e ti assistiamo nella notifica al Garante (DPA Art. 9).",
+  },
+  {
+    q: "Quali sono i limiti dell'AI?",
+    a: "Può sbagliare termini e nomi, attribuire frasi alla persona sbagliata, aggiungere dettagli non emersi e assecondare l'impostazione della domanda. Li trovi descritti nelle domande più sopra: per questo ogni output è una bozza.",
+  },
+  {
+    q: "Cosa scrivo nel registro dei trattamenti?",
+    a: "ZenGest come Responsabile, le finalità (trascrizione, bozze di note, assistente sul caso), le categorie di dati (dati sanitari, audio, trascrizioni), i tempi di conservazione e i trasferimenti verso gli Stati Uniti con le relative garanzie.",
+  },
 ];
 
 export function Sicurezza() {
@@ -280,6 +327,27 @@ export function Sicurezza() {
         </div>
       </section>
 
+      {/* CNOP Allegato D checklist */}
+      <section className="px-6 pt-20">
+        <div className="max-w-3xl mx-auto">
+          <p className="font-['DM_Sans'] text-xs font-semibold uppercase tracking-widest text-slate-400 mb-3 text-center">Linee di indirizzo CNOP, Allegato D</p>
+          <h2 className="font-display text-3xl md:text-4xl text-[#00122F] text-center leading-snug tracking-[-0.01em] mb-4">
+            La checklist prima di adottarlo.
+          </h2>
+          <p className="font-['DM_Sans'] text-sm text-slate-500 text-center mb-8 leading-relaxed max-w-xl mx-auto">
+            Le linee di indirizzo del CNOP sull'uso dell'AI suggeriscono alcune verifiche sul fornitore prima di usare un sistema con i dati dei pazienti. Ecco le risposte per ZenGest.
+          </p>
+          <div className="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100">
+            {CNOP_CHECKLIST.map(item => (
+              <div key={item.q} className="px-5 py-4 md:px-6">
+                <p className="font-['DM_Sans'] text-sm font-semibold text-[#00122F] mb-1">{item.q}</p>
+                <p className="font-['DM_Sans'] text-sm text-slate-500 leading-relaxed">{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Responsibilities of the psychologist */}
       <section className="px-6 py-20">
         <div className="max-w-3xl mx-auto">
@@ -291,10 +359,11 @@ export function Sicurezza() {
                 <div className="space-y-2">
                   {[
                     "Informare i pazienti dell'uso di strumenti AI nella documentazione clinica.",
-                    "Ottenere il consenso informato esplicito prima di usare ZenGest con i dati del paziente (Art. 9.2.a GDPR).",
-                    "Aggiornare la propria informativa privacy per includere il trattamento tramite ZenGest.",
+                    "Ottenere il consenso informato esplicito prima di usare ZenGest con i dati del paziente (Art. 9.2.a GDPR), da ogni persona presente nelle sedute di coppia, famiglia o gruppo.",
+                    "Aggiornare la propria informativa privacy per includere il trattamento tramite ZenGest: fornitori, trasferimenti fuori UE e tempi di conservazione.",
                     "Verificare e validare ogni bozza generata dall'AI prima dell'utilizzo clinico.",
                     "Valutare se sia necessaria una DPIA ai sensi dell'Art. 35 GDPR per la propria pratica.",
+                    "Inserire ZenGest nel registro delle attività di trattamento e tenere traccia di come lo usi.",
                   ].map(item => (
                     <div key={item} className="flex gap-2.5 items-start">
                       <div className="w-4 h-4 rounded-full bg-[#3B6FD4]/10 flex items-center justify-center shrink-0 mt-0.5">

@@ -52,12 +52,11 @@ const features = [
   { label: "Pseudonimizzazione pre-AI", zengest: "✓", competitor: "—" },
   { label: "Cartella archiviata in Europa (GDPR)", zengest: "✓", competitor: "— (US)" },
   { label: "DPA per liberi professionisti", zengest: "✓", competitor: "Non per piani base/Plus" },
-  { label: "Conforme codice deontologico CNOP", zengest: "✓", competitor: "Non verificabile" },
+  { label: "Pensato per la pratica psicologica italiana", zengest: "✓", competitor: "Uso generico" },
   { label: "Memoria sedute precedenti", zengest: "✓", competitor: "—" },
   { label: "Terminologia clinica italiana", zengest: "✓", competitor: "Parziale" },
   { label: "Note cliniche in 60 secondi", zengest: "✓", competitor: "Con input manuale" },
   { label: "Analisi pattern nel tempo", zengest: "✓", competitor: "—" },
-  { label: "Audio eliminato dopo trascrizione", zengest: "✓", competitor: "N/A" },
   { label: "Integrazione workflow clinico", zengest: "✓", competitor: "—" },
 ];
 
@@ -72,7 +71,7 @@ const faq = [
   },
   {
     q: "ZenGest usa ChatGPT o altri modelli OpenAI nel backend?",
-    a: "Non usa ChatGPT, ma usa modelli OpenAI tramite API aziendale, con un accordo sul trattamento dei dati e senza uso dei dati per l'addestramento. Il modello riceve solo la trascrizione pseudonimizzata, mai il nome del paziente, e la cartella resta su server a Francoforte. Stiamo portando anche l'elaborazione AI in Europa, con residenza dei dati UE e conservazione zero.",
+    a: "Non usa ChatGPT, ma usa modelli OpenAI tramite API aziendale, con un accordo sul trattamento dei dati e senza uso dei dati per l'addestramento. Il modello che scrive la nota riceve la trascrizione pseudonimizzata, senza il nome del paziente, e la cartella resta su server a Francoforte. Stiamo portando anche l'elaborazione AI in Europa, su Amazon Bedrock a Francoforte.",
   },
   {
     q: "Se uso ChatGPT solo per riformulare appunti generici — senza nomi — è ok?",
@@ -186,7 +185,7 @@ export function VsChatgpt() {
           </div>
 
           <p className="font-['DM_Sans'] text-[15px] text-slate-700 leading-[1.8] mb-4">
-            Il Codice Deontologico degli Psicologi è chiaro sulla tutela della riservatezza del paziente. Trasferire dati di seduta a sistemi non certificati e non conformi — anche senza nome, anche anonimizzati parzialmente — espone il professionista a rischi disciplinari oltre che legali.
+            Il Codice Deontologico degli Psicologi è chiaro sulla tutela della riservatezza del paziente. Trasferire dati di seduta a servizi senza un accordo per il trattamento dei dati — anche senza nome, anche anonimizzati parzialmente — espone il professionista a rischi disciplinari oltre che legali.
           </p>
 
           {/* Section 3 — Limiti tecnici */}
@@ -239,8 +238,8 @@ export function VsChatgpt() {
                 text: "Con il consenso del paziente, ZenGest registra da computer o telefono. Nessun appunto da prendere durante la sessione. Nessuna ricostruzione a memoria.",
               },
               {
-                bold: "Il modello AI non vede i nomi.",
-                text: "Prima della generazione della nota, nomi, luoghi e riferimenti identificativi vengono pseudonimizzati automaticamente. L'audio originale viene eliminato dai nostri server dopo la trascrizione.",
+                bold: "Il modello che scrive la nota non vede i nomi.",
+                text: "Prima della generazione della nota, nomi, luoghi e riferimenti identificativi vengono pseudonimizzati automaticamente. L'audio resta cifrato sui nostri server a Francoforte.",
               },
               {
                 bold: "La cartella resta in Europa.",

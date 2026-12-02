@@ -15,7 +15,7 @@ const BADGES = [
   },
   {
     label: "EU AI Act",
-    sub: "AI ad alto rischio conforme",
+    sub: "Supporto al professionista",
     icon: (
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
         {Array.from({ length: 12 }).map((_, i) => {
@@ -31,8 +31,8 @@ const BADGES = [
     ),
   },
   {
-    label: "Dati in EU",
-    sub: "Server solo europei",
+    label: "Cartella in UE",
+    sub: "Database e file a Francoforte",
     icon: (
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
         <ellipse cx="14" cy="9" rx="6" ry="2.5" stroke="#555" strokeWidth="1.4" fill="none"/>
@@ -124,7 +124,7 @@ export function CTASection() {
 
         {/* Subheadline */}
         <p className="font-['DM_Sans'] text-base md:text-lg text-center max-w-2xl text-[#00122F]/75 mb-8 leading-relaxed px-2">
-          Trascrivi le sedute, aggiorna le cartelle e usa l'AI per note, piani di trattamento e analisi cliniche. Conforme al GDPR e al Codice Deontologico.
+          Trascrivi le sedute, aggiorna le cartelle e usa l'AI per le bozze delle note e per ragionare sui casi. Le decisioni cliniche restano tue.
         </p>
 
         {/* Trust badges, above the CTA */}

@@ -35,7 +35,7 @@ export function AssistenteAI() {
         body: (
           <>
             <p>Le risposte aiutano a ragionare sul caso, ma ogni valutazione e decisione clinica resta tua. Verifica sempre quello che usi.</p>
-            <p>Per rispondere, l'Assistente indicizza le trascrizioni e le note del paziente presso il fornitore del modello AI, con garanzie contrattuali per il trasferimento. I dati non vengono usati per addestrare modelli. Dettagli in <Link to="/sicurezza" className="text-[#0D9488] font-medium hover:underline">Sicurezza</Link> e nel <Link to="/dpa" className="text-[#0D9488] font-medium hover:underline">DPA</Link>.</p>
+            <p>Per rispondere, l'Assistente indicizza le trascrizioni, le note e i documenti del paziente presso il fornitore del modello AI, negli Stati Uniti, con garanzie contrattuali per il trasferimento. I documenti caricati vengono prima letti e pseudonimizzati dal modello AI. I dati non vengono usati per addestrare modelli. Dettagli in <Link to="/sicurezza" className="text-[#0D9488] font-medium hover:underline">Sicurezza</Link> e nel <Link to="/dpa" className="text-[#0D9488] font-medium hover:underline">DPA</Link>.</p>
           </>
         ),
       }}

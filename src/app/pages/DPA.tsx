@@ -88,7 +88,7 @@ export function DPA() {
               <li>crittografia dei dati in transito (TLS 1.2+) e a riposo (AES-256);</li>
               <li>hosting dell'applicazione, del database, dei file e dei backup su Amazon Web Services nella regione di Francoforte, Germania (eu-central-1);</li>
               <li>pseudonimizzazione automatica della trascrizione (nomi, luoghi e altri identificativi sostituiti con etichette neutre) prima dell'invio al modello AI che genera la nota;</li>
-              <li>eliminazione automatica e definitiva dei file audio dai server del Servizio al completamento della trascrizione;</li>
+              <li>conservazione cifrata dei file audio delle sedute nella stessa regione di Francoforte;</li>
               <li>controllo degli accessi basato su ruoli e autenticazione sicura;</li>
               <li>backup crittografati con retention definita;</li>
               <li>monitoraggio continuo e logging degli accessi ai dati.</li>
@@ -110,7 +110,8 @@ export function DPA() {
             <ul>
               <li>l'audio della seduta è trascritto da AssemblyAI, che ne pseudonimizza anche la trascrizione;</li>
               <li>la trascrizione già pseudonimizzata è inviata a OpenAI (o, se il modello principale non è disponibile, ad Anthropic) per generare la nota clinica;</li>
-              <li>se il Titolare attiva l'assistente AI sul paziente, le trascrizioni e le note delle sedute di quel paziente sono indicizzate presso OpenAI per consentire le risposte;</li>
+              <li>i documenti caricati nella cartella del paziente sono letti e pseudonimizzati da OpenAI (con Anthropic come alternativa per la lettura di immagini e pagine scansionate): per farlo il modello riceve il testo originale del documento;</li>
+              <li>se il Titolare attiva l'assistente AI sul paziente, le trascrizioni e le note delle sedute di quel paziente, e la versione pseudonimizzata dei suoi documenti, sono indicizzate presso OpenAI per consentire le risposte;</li>
               <li>il personale tecnico di HANA Health Inc. può accedere all'infrastruttura per finalità di gestione e manutenzione.</li>
             </ul>
             <p>8.3. Tali trasferimenti avvengono sulla base delle Clausole Contrattuali Standard della Commissione Europea e/o dell'EU-US Data Privacy Framework, ove applicabile, ai sensi del Capo V del GDPR.</p>

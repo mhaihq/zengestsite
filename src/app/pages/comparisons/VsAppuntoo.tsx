@@ -14,7 +14,7 @@ const data = {
   ],
 
   whatZengest:
-    "ZenGest entra nella seduta. Registra con il consenso del paziente, riconosce i parlanti, trascrive con terminologia clinica italiana specializzata. Prima che l'audio venga elaborato dall'AI, i dati sensibili vengono anonimizzati. Dopo la trascrizione, l'audio viene eliminato definitivamente. Quello che rimane: una nota clinica pronta in 60 secondi, nel formato che preferisci. Nel tempo, ZenGest costruisce una memoria clinica strutturata di ogni paziente — pattern, progressi, temi.",
+    "ZenGest entra nella seduta. Registra con il consenso del paziente, riconosce i parlanti, trascrive con terminologia clinica italiana specializzata. Prima che l'AI scriva la nota, nomi, luoghi e altri identificativi vengono pseudonimizzati. Quello che rimane: una nota clinica pronta in 60 secondi, nel formato che preferisci. Nel tempo, ZenGest costruisce una memoria clinica strutturata di ogni paziente — pattern, progressi, temi.",
 
   whatCompetitor:
     "Appuntoo nasce come gestionale sanitario pensato per coprire tutto il workflow operativo dello studio. Agenda avanzata con supporto multi-stanza e multi-operatore. Appuntamenti ricorrenti. Promemoria automatici via WhatsApp per ridurre i no-show. Fatturazione integrata con STS. Supporto per più figure professionali — utile per studi multidisciplinari con fisioterapisti, nutrizionisti, osteopati.",
@@ -26,7 +26,7 @@ const data = {
     { label: "Analisi alleanza terapeutica", zengest: "✓", competitor: "—" },
     { label: "Tracciamento progressi AI", zengest: "✓", competitor: "—" },
     { label: "Terminologia psicologica italiana specializzata", zengest: "✓", competitor: "—" },
-    { label: "Anonimizzazione dati pre-AI", zengest: "✓", competitor: "—" },
+    { label: "Pseudonimizzazione prima della nota AI", zengest: "✓", competitor: "—" },
     { label: "Costruito specificamente per psicologi", zengest: "✓", competitor: "—" },
     { label: "Agenda multi-operatore / multi-stanza", zengest: "In arrivo", competitor: "✓" },
     { label: "Promemoria WhatsApp automatici", zengest: "In arrivo", competitor: "✓" },
