@@ -43,7 +43,7 @@ export function About() {
         <div className="max-w-3xl mx-auto bg-slate-50 rounded-3xl border border-slate-100 p-8 md:p-12">
           <p className="font-['DM_Sans'] text-xs font-semibold uppercase tracking-widest text-slate-400 mb-5">La storia</p>
           <p className="font-['DM_Sans'] text-base md:text-lg text-slate-600 leading-relaxed mb-5">
-            ZenGest è la risposta a questi problemi concreti. Un assistente clinico AI costruito su misura per gli psicologi italiani: sicuro, conforme al GDPR, e pensato per il modo in cui lavori davvero.
+            ZenGest è la risposta a questi problemi concreti. Un assistente clinico AI costruito su misura per gli psicologi italiani: sicuro, pensato per il GDPR e per il modo in cui lavori davvero.
           </p>
           <p className="font-['DM_Sans'] text-base md:text-lg text-slate-600 leading-relaxed">
             Non hai studiato per fare il commercialista. Hai studiato per fare la clinica. ZenGest si prende cura del resto.

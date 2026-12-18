@@ -18,7 +18,7 @@ export function Footer() {
               />
             </Link>
             <p className="font-['DM_Sans'] text-xs text-slate-400 max-w-[180px] leading-relaxed">
-              AI clinica per psicologi italiani. Conforme GDPR.
+              AI clinica per psicologi italiani. Pensato per il GDPR.
             </p>
           </div>
 
@@ -36,6 +36,7 @@ export function Footer() {
                 <Link to="/pricing" className="hover:text-[#00122F] transition-colors">Prezzi</Link>
                 <Link to="/blog" className="hover:text-[#00122F] transition-colors">Blog</Link>
                 <Link to="/sicurezza" className="hover:text-[#00122F] transition-colors">Sicurezza</Link>
+                <Link to="/linee-guida-cnop-ia" className="hover:text-[#00122F] transition-colors">AI e linee guida CNOP</Link>
               </div>
             </div>
 

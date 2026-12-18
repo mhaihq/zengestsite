@@ -396,7 +396,7 @@ export function VsChatgpt() {
               Prova ZenGest gratis.
             </h2>
             <p className="font-['DM_Sans'] text-sm text-slate-600 mb-6">
-              Documentazione clinica AI, conforme GDPR, costruita da psicologi italiani. Nessuna carta di credito.
+              Documentazione clinica AI, pensata per il GDPR, costruita da psicologi italiani. Nessuna carta di credito.
             </p>
             <a
               href="https://app.zengest.it/sign-up/"

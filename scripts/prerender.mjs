@@ -33,7 +33,7 @@ const PORT = 5179
 // crawler hitting them gets the default index,follow shell).
 const STATIC_ROUTES = [
   '/', '/pricing', '/about', '/sicurezza', '/termini', '/dpa', '/terms',
-  '/blog', '/video', '/guida', '/guida-consenso',
+  '/blog', '/video', '/guida', '/guida-consenso', '/linee-guida-cnop-ia',
   '/note-cliniche-ai', '/assistente-ai', '/cartella-clinica', '/fatturazione',
   '/vs/psicogest', '/vs/gesto', '/vs/appuntoo', '/vs/chatgpt',
   // noindex (kept routed):
@@ -57,6 +57,7 @@ const SITEMAP_HINTS = {
   '/sicurezza': { priority: '0.7', changefreq: 'monthly' },
   '/guida': { priority: '0.8', changefreq: 'monthly' },
   '/guida-consenso': { priority: '0.8', changefreq: 'monthly' },
+  '/linee-guida-cnop-ia': { priority: '0.8', changefreq: 'monthly' },
 }
 
 const MIME = {

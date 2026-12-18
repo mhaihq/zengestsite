@@ -1,4 +1,5 @@
-import { Shield, ShieldCheck, Lock, GlobeLock, FileCheck, Server } from "lucide-react";
+import { Shield, ShieldCheck, Lock, GlobeLock, FileCheck, Server, ArrowRight } from "lucide-react";
+import { Link } from "react-router";
 
 const items = [
   {
@@ -9,7 +10,7 @@ const items = [
   {
     icon: Lock,
     title: "Pseudonimizzazione automatica",
-    description: "I riferimenti identificativi vengono pseudonimizzati prima dell'elaborazione AI. Il paziente non è mai riconoscibile nel testo elaborato.",
+    description: "I riferimenti identificativi vengono pseudonimizzati prima dell'elaborazione AI. Il modello che scrive la nota lavora su etichette neutre, non sui nomi.",
   },
   {
     icon: Shield,
@@ -23,8 +24,8 @@ const items = [
   },
   {
     icon: FileCheck,
-    title: "Audio eliminabile dopo la trascrizione",
-    description: "Puoi scegliere di eliminare l'audio originale dopo la generazione della trascrizione. Il controllo resta al professionista.",
+    title: "Le decisioni restano tue",
+    description: "L'AI scrive bozze, non diagnosi: ogni nota la rileggi e la validi tu, come chiedono la Legge 132/2025 e le linee di indirizzo CNOP.",
   },
   {
     icon: ShieldCheck,
@@ -50,6 +51,18 @@ export function SecuritySection() {
             <p className="font-['DM_Sans'] text-sm text-slate-500 leading-relaxed">
               ZenGest è progettato per trattare informazioni cliniche sensibili con attenzione, trasparenza e controllo da parte del professionista.
             </p>
+            <Link
+              to="/linee-guida-cnop-ia"
+              className="group mt-8 block rounded-2xl bg-[#00122F] p-5 text-left shadow-md hover:shadow-lg transition-all"
+            >
+              <p className="font-['DM_Sans'] text-[11px] font-semibold uppercase tracking-widest text-[#A7BCF5] mb-2">Novità · CNOP, novembre 2026</p>
+              <p className="font-['DM_Sans'] text-sm font-semibold text-white leading-snug mb-3">
+                Le linee di indirizzo dell'Ordine sull'AI, spiegate. Con il piano in 7 passi e la checklist già compilata.
+              </p>
+              <span className="inline-flex items-center gap-1.5 font-['DM_Sans'] text-xs font-semibold text-[#A7BCF5] group-hover:gap-2.5 transition-all">
+                Leggi la guida <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </Link>
           </div>
 
           {/* Right grid */}

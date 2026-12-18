@@ -3,6 +3,7 @@ import { Footer } from "../components/Footer";
 import { SEO } from "../components/SEO";
 import { Link } from "react-router";
 import { CLINICAL_SUBPROCESSORS, EU_MIGRATION } from "../data/subprocessors";
+import { CNOP_CHECKLIST } from "../data/cnop";
 
 const G = { background: "linear-gradient(135deg, #3B6FD4 0%, #A7BCF5 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" };
 
@@ -88,43 +89,6 @@ const FLOW = [
   { step: "3", label: "Elaborazione AI", desc: "Il modello AI (OpenAI, con Anthropic come alternativa) riceve solo la trascrizione pseudonimizzata e genera una bozza di nota clinica." },
   { step: "4", label: "Revisione del professionista", desc: "Tu rivedi, correggi e validi ogni contenuto. Nessuna nota viene finalizzata senza il tuo intervento (human-in-the-loop)." },
   { step: "5", label: "Archiviazione cifrata", desc: "Il documento validato viene salvato cifrato (AES-256) nella cartella del paziente, accessibile dal tuo account." },
-];
-
-// Answers to the provider-side checks in CNOP's AI guidelines, Allegato D (v1.0, Nov 2026).
-// Keep in sync with the DPA and with what the code does.
-const CNOP_CHECKLIST = [
-  {
-    q: "Il sistema supporta il professionista o lo sostituisce?",
-    a: "Lo supporta. È pensato per psicologi e psicoterapeuti: trascrive, scrive bozze di note e risponde a domande sul caso. Non fa diagnosi, non parla con il paziente e non invia comunicazioni né modifica la cartella da solo.",
-  },
-  {
-    q: "Quali dati del paziente servono?",
-    a: "L'audio della seduta, per la trascrizione. Il modello che scrive la nota riceve la trascrizione pseudonimizzata. I documenti che carichi vengono letti dal modello AI nella versione originale e poi pseudonimizzati: carica solo quelli che servono.",
-  },
-  {
-    q: "I dati vengono usati per addestrare l'AI?",
-    a: "No. L'esclusione vale per ZenGest e per i fornitori ed è scritta nel DPA (Art. 12).",
-  },
-  {
-    q: "Chi è il fornitore e dove vengono elaborati i dati?",
-    a: "Unozen S.r.l. (Torino), Responsabile del trattamento ai sensi dell'Art. 28 GDPR. L'archivio è su AWS a Francoforte. Trascrizione, bozze delle note e lettura dei documenti passano oggi da fornitori negli Stati Uniti, con Clausole Contrattuali Standard e/o EU-US Data Privacy Framework. L'elenco completo è nel DPA (Art. 7 e 8).",
-  },
-  {
-    q: "Per quanto tempo restano i dati?",
-    a: "Audio, trascrizioni, note e documenti restano nel tuo archivio per la durata del contratto. Al termine, o su tua richiesta, li restituiamo o li cancelliamo entro 30 giorni (DPA Art. 11).",
-  },
-  {
-    q: "Quali misure di sicurezza adotta?",
-    a: "Cifratura in transito (TLS) e a riposo (AES-256), controllo degli accessi e log degli accessi. In caso di violazione dei dati ti avvisiamo entro 48 ore e ti assistiamo nella notifica al Garante (DPA Art. 9).",
-  },
-  {
-    q: "Quali sono i limiti dell'AI?",
-    a: "Può sbagliare termini e nomi, attribuire frasi alla persona sbagliata, aggiungere dettagli non emersi e assecondare l'impostazione della domanda. Li trovi descritti nelle domande più sopra: per questo ogni output è una bozza.",
-  },
-  {
-    q: "Cosa scrivo nel registro dei trattamenti?",
-    a: "ZenGest come Responsabile, le finalità (trascrizione, bozze di note, assistente sul caso), le categorie di dati (dati sanitari, audio, trascrizioni), i tempi di conservazione e i trasferimenti verso gli Stati Uniti con le relative garanzie.",
-  },
 ];
 
 export function Sicurezza() {
@@ -345,6 +309,10 @@ export function Sicurezza() {
               </div>
             ))}
           </div>
+          <p className="font-['DM_Sans'] text-sm text-slate-500 text-center mt-6">
+            Le linee di indirizzo spiegate articolo per articolo, con le domande frequenti:{" "}
+            <Link to="/linee-guida-cnop-ia" className="text-[#3B6FD4] font-medium hover:underline">AI e linee guida CNOP</Link>.
+          </p>
         </div>
       </section>
 
