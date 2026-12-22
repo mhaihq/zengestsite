@@ -172,7 +172,7 @@ export function VsChatgpt() {
             <div className="border-l-4 border-[#3B6FD4] pl-5 py-3 bg-[#F0F5FF] rounded-r-xl">
               <p className="font-['DM_Sans'] text-[15px]">
                 <span className="font-semibold text-[#00122F]">Seconda ragione: OpenAI non è un sub-responsabile del tuo studio.</span>{' '}
-                <span className="text-slate-600">Per usare un servizio AI con dati dei pazienti in modo conforme, il fornitore deve firmare un accordo di trattamento dati con te. OpenAI offre un DPA enterprise — ma non per l'uso personale di ChatGPT da parte di un libero professionista. Il piano gratuito e il piano Plus non includono garanzie adeguate per il trattamento di dati sanitari di terzi.</span>
+                <span className="text-slate-600">Per usare un servizio AI con dati dei pazienti in modo conforme, il fornitore deve firmare un accordo di trattamento dati con te. OpenAI offre un DPA per i piani aziendali e per l'API — ma non per l'account personale di ChatGPT di un libero professionista. Il piano gratuito e il piano Plus non includono garanzie adeguate per il trattamento di dati sanitari di terzi.</span>
               </p>
             </div>
 

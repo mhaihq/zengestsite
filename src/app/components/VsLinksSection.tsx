@@ -27,8 +27,8 @@ const GROUPS: Group[] = [
     title: "Conformità e sicurezza",
     rows: [
       { label: "Cartella archiviata in Europa",          zengest: "yes", chatgpt: "no",                           psicogest: "yes", gesto: "yes", appuntoo: "yes" },
-      { label: "DPA incluso per liberi professionisti",  zengest: "yes", chatgpt: { partial: "Solo enterprise" }, psicogest: "yes", gesto: "yes", appuntoo: "yes" },
-      { label: "Conforme al Codice Deontologico CNOP",   zengest: "yes", chatgpt: { partial: "Non verificabile" }, psicogest: "yes", gesto: "yes", appuntoo: "yes" },
+      { label: "DPA incluso per liberi professionisti",  zengest: "yes", chatgpt: { partial: "Solo piani aziendali" }, psicogest: "yes", gesto: "yes", appuntoo: "yes" },
+      { label: "Pensato per il Codice Deontologico",    zengest: "yes", chatgpt: { partial: "Non verificabile" }, psicogest: "yes", gesto: "yes", appuntoo: "yes" },
     ],
   },
   {

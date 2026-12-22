@@ -2,7 +2,7 @@ import { DeepBlueBackdrop, DARK_PILL, SHEET } from "./ui/deep-blue";
 const cons = [
   {
     title: "Rischi di conformità",
-    description: "Non è conforme al GDPR. Ogni volta che ci copi dati di un paziente, rischi una violazione.",
+    description: "Non è pensata per i dati sanitari. Ogni volta che ci copi dati di un paziente, rischi una violazione.",
   },
   {
     title: "Nessuna memoria clinica",
@@ -52,7 +52,7 @@ export function ComparisonSection() {
             Stai ancora copiando le note su ChatGPT?
           </h2>
           <p className="font-['DM_Sans'] text-base md:text-lg text-white/70 max-w-2xl mx-auto leading-relaxed">
-            L'AI generica non è conforme al GDPR, non conosce i tuoi pazienti e non gestisce il tuo calendario. Usa ZenGest per fare meglio la cosa che sai fare: la clinica.
+            L'AI generica non è pensata per i dati sanitari, non conosce i tuoi pazienti e non gestisce il tuo calendario. Usa ZenGest per fare meglio la cosa che sai fare: la clinica.
           </p>
         </div>
 

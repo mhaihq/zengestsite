@@ -26,7 +26,7 @@ const data = {
     { label: "Analisi pattern clinici nel tempo", zengest: "✓", competitor: "—" },
     { label: "Pseudonimizzazione prima della nota AI", zengest: "✓", competitor: "—" },
     { label: "Cartella archiviata in Europa (GDPR)", zengest: "✓", competitor: "✓" },
-    { label: "Conforme codice deontologico CNOP", zengest: "✓", competitor: "✓" },
+    { label: "Pensato per il Codice Deontologico", zengest: "✓", competitor: "✓" },
     { label: "Scheda paziente", zengest: "✓", competitor: "✓" },
     { label: "Sistema Tessera Sanitaria (STS)", zengest: "✓", competitor: "✓" },
     { label: "Fattura elettronica SDI", zengest: "✓", competitor: "✓" },
